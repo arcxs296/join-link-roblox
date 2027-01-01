@@ -1,0 +1,159 @@
+/* Mọi màu sắc và họa tiết Tết chỉ áp dụng khi có lớp tet-active. */
+.tet-settings { position:relative; padding:0; border:0; color:inherit }
+.tet-settings[hidden],.tet-banner[hidden] { display:none!important }
+.tet-settings summary {
+  display:flex; align-items:center; gap:5px; list-style:none; cursor:pointer;
+  border:1px solid var(--line); border-radius:12px; padding:9px 12px;
+  background:var(--surface); font-size:14px; font-weight:700; color:var(--text);
+}
+.tet-settings summary::-webkit-details-marker { display:none }
+.tet-settings-panel {
+  position:absolute; top:calc(100% + 8px); right:0; z-index:6; width:205px;
+  padding:12px; border:1px solid var(--line); border-radius:14px;
+  background:var(--panel); box-shadow:0 12px 35px #0006;
+}
+.tet-settings-panel button {
+  width:100%; padding:9px; border:1px solid var(--line); border-radius:9px;
+  color:var(--text); background:var(--field); font-weight:700; font-size:13px;
+}
+.tet-settings-panel label { flex-direction:row; align-items:center; gap:8px; margin-top:9px; font-size:13px; color:var(--text) }
+.tet-settings-panel input { accent-color:#b57828 }
+.tet-banner {
+  display:flex; position:relative; isolation:isolate; overflow:hidden; align-items:center;
+  gap:18px; margin-top:24px; padding:17px 24px; border-radius:18px;
+  color:#fff0ce; border:1px solid #d8a75188;
+  background:linear-gradient(110deg,#5b1025,#9d2033 52%,#671328);
+  box-shadow:0 8px 26px #5b102533,inset 0 1px #ffe6a32e;
+  animation:tet-arrive .45s ease-out;
+}
+@keyframes tet-arrive {
+  from { opacity:0; transform:translateY(6px) }
+  to { opacity:1; transform:translateY(0) }
+}
+.tet-banner:before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:url("tet-pattern.svg") repeat; opacity:.65;
+  mask-image:linear-gradient(90deg,transparent 10%,#000 75%);
+}
+.tet-seal {
+  display:grid; place-items:center; flex:0 0 58px; width:58px; height:58px;
+  border:1px solid #f3d389; outline:1px solid #f3d38966; outline-offset:3px;
+  border-radius:50%; color:#ffe0a0; font-family:system-ui,"Segoe UI",sans-serif; font-size:23px;
+  font-weight:750; letter-spacing:normal; white-space:nowrap; line-height:1.25;
+  background:#8a2736; box-shadow:inset 0 0 20px #f4ad3933;
+}
+.tet-banner-copy { display:flex; flex-direction:column; line-height:1.25; gap:3px }
+.tet-kicker { font-size:10px; font-weight:750; letter-spacing:.18em; color:#f4c875 }
+.tet-banner-copy strong { font-size:clamp(20px,3vw,34px); letter-spacing:.035em; color:#fff0ca }
+.tet-banner-copy span { color:#f5d8a2; font-size:clamp(12px,1.5vw,16px) }
+.tet-banner-mark { margin-left:auto; padding-right:12px; color:#f4cc75; font-size:48px; opacity:.85; line-height:1 }
+
+.tet-active body,.tet-active body.light {
+  color-scheme:dark; --bg:#210b15; --panel:#3b1424; --text:#fff1da;
+  --muted:#ddbea9; --line:#e6b76b35; --accent:#f4c66f;
+  --field:#32101e; --surface:#461827c9;
+  background:radial-gradient(ellipse at 90% 5%,#79233866,transparent 40%),
+    radial-gradient(ellipse at 5% 40%,#4b1325,transparent 44%),#210b15;
+}
+.tet-active body:before {
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+  background:url("tet-pattern.svg") repeat; opacity:.22;
+}
+.tet-active .site-header,.tet-active body.light .site-header { background:#2c0e1bec; border-color:#d2a65c44 }
+.tet-active .brand { color:#ffeac1 }
+.tet-active .logo,.tet-active .account-brand img { border-color:#efbf69; box-shadow:0 0 18px #e9ac4644 }
+.tet-active .hero {
+  margin-top:18px; border-color:#d9a85566;
+  background-image:url("tet-ornaments.svg"),radial-gradient(ellipse at 79% 45%,#b64335 0,transparent 42%),linear-gradient(115deg,#541226,#761b2c 57%,#491124);
+  background-position:right bottom,center,center;
+  background-size:48% auto,cover,cover; background-repeat:no-repeat;
+  box-shadow:0 16px 45px #14040d55,inset 0 1px #f1c27633;
+}
+.tet-active .hero:before {
+  background-image:url("tet-pattern.svg"); background-size:96px 48px;
+  opacity:.36; mask-image:linear-gradient(90deg,#000,transparent 75%);
+  animation:tet-glow 8s ease-in-out infinite;
+}
+@keyframes tet-glow { 50% { opacity:.2 } }
+.tet-active .hero-art { display:none }
+.tet-active .hero-copy { color:#fff1da }
+.tet-active .hero p,.tet-active body.light .hero p { color:#efd4bd }
+.tet-active h1 span {
+  color:#ffd988; background:linear-gradient(100deg,#fff0bb,#f3bc5e 65%,#e79442);
+  background-clip:text; -webkit-text-fill-color:transparent;
+}
+.tet-active .dot { background:#ffd480; box-shadow:0 0 12px #ffc569 }
+.tet-active .hero-stat { background:#431525dd; border-color:#e3ad5c55; color:#f3d2a5 }
+.tet-active .hero-stat strong { color:#ffe8b0 }
+.tet-active .primary,.tet-active body.light .hero .btn.primary {
+  background:linear-gradient(115deg,#ffd88b,#e5a74b); color:#40101d;
+  border-color:#ffe0a0; box-shadow:0 5px 20px #d18b3633;
+}
+.tet-active .btn:hover,.tet-active .icon-btn:hover,.tet-active .server-card:hover { border-color:#e9b96d99 }
+.tet-active .glass,.tet-active .server-card { border-color:#e3ae5c44; box-shadow:0 10px 30px #15071044 }
+.tet-active .card-icon { color:#ffe1a2; background:linear-gradient(140deg,#a83d3c,#8d5328) }
+.tet-active .count,.tet-active .badge { color:#f4cc8c; border-color:#dca95b55; background:#a2522b22 }
+.tet-active .btn-join { background:linear-gradient(115deg,#a52a38,#d24736); color:#fff0d0; border-color:#e9ae5e88 }
+.tet-active .donate { background:linear-gradient(120deg,#4e192a,#641c2c) }
+.tet-active .account-dialog,.tet-active #formDialog,.tet-active #qrDialog {
+  background:radial-gradient(ellipse at 100% 0,#792d36,transparent 45%),#3b1424;
+  color:#fff1da; border-color:#d9a85566;
+}
+.tet-active .account-tabs,.tet-active .password-field,.tet-active .account-content input,
+.tet-active .profile-placeholder { background:#2d1020; border-color:#d9a85544; color:#fff1da }
+.tet-active .account-tabs button[aria-pressed=true] { background:linear-gradient(120deg,#a92c3c,#853024); color:#ffe4ae }
+.tet-active .account-link,.tet-active .password-field button { color:#f4c66f }
+.tet-active .account-content label,.tet-active .account-description,.tet-active .account-switch,
+.tet-active .account-notice,.tet-active .profile-placeholder p { color:#ddbea9 }
+.tet-active .account-notice { background:#b77a2920; border-color:#d9a85544 }
+.tet-active .footer { border-color:#d9a85544 }
+.tet-active .tet-settings summary,.tet-active .tet-settings-panel { border-color:#d9a85566 }
+.tet-active .tet-settings-panel button[aria-pressed=true] { color:#ffe0a0; background:#762132 }
+
+/* Pháo hoa chỉ chạy trong vùng Hero, không nhận sự kiện chuột. */
+.tet-fireworks .hero:after {
+  content:""; position:absolute; pointer-events:none; width:15%; aspect-ratio:1;
+  top:5%; right:28%; background:url("tet-firework.svg") center/contain no-repeat;
+  animation:tet-firework 6s ease-in-out infinite; opacity:.55;
+}
+@keyframes tet-firework {
+  0%,100% { transform:scale(.82); opacity:.28 }
+  45% { transform:scale(1); opacity:.7 }
+}
+.tet-petals { position:fixed; inset:0; overflow:hidden; z-index:4; pointer-events:none }
+.tet-petals i {
+  position:absolute; top:-24px; left:var(--x); width:var(--size); height:var(--size);
+  background:
+    radial-gradient(circle at 50% 50%,#b87521 0 12%,transparent 15%),
+    radial-gradient(circle at 50% 20%,#ffe59a 0 22%,transparent 25%),
+    radial-gradient(circle at 80% 42%,#ffd568 0 22%,transparent 25%),
+    radial-gradient(circle at 68% 78%,#f2b343 0 22%,transparent 25%),
+    radial-gradient(circle at 30% 78%,#ffdc79 0 22%,transparent 25%),
+    radial-gradient(circle at 20% 42%,#ffd568 0 22%,transparent 25%);
+  opacity:0; animation:tet-fall var(--duration) linear var(--delay) infinite;
+}
+@keyframes tet-fall {
+  0% { transform:translate3d(0,0,0) rotate(0); opacity:0 }
+  8%,86% { opacity:.8 }
+  100% { transform:translate3d(55px,105vh,0) rotate(320deg); opacity:0 }
+}
+@media(max-width:760px) {
+  .tet-banner { margin-top:14px; padding:13px 16px; gap:13px }
+  .tet-seal { width:43px; height:43px; flex-basis:43px; font-size:20px }
+  .tet-banner-mark { display:none }
+  .tet-active .hero {
+    padding-bottom:105px; background-size:52% auto,cover,cover;
+  }
+  .tet-active .hero-stat { left:20px; right:auto; bottom:18px }
+  .tet-fireworks .hero:after { width:18%; top:auto; bottom:14%; right:43% }
+  .tet-settings summary { padding:8px; font-size:12px }
+  .tet-petals i:nth-child(n+6) { display:none }
+}
+@media(max-width:400px) {
+  .tet-settings summary span { display:none }
+  .tet-banner-copy strong { font-size:19px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .tet-petals,.tet-fireworks .hero:after { display:none!important; animation:none!important }
+  .tet-banner,.tet-active .hero:before { animation:none!important }
+}

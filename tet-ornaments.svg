@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" fill="none">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff0b5"/><stop offset=".38" stop-color="#e9ae45"/><stop offset=".7" stop-color="#a56420"/><stop offset="1" stop-color="#ffe59a"/>
+    </linearGradient>
+    <radialGradient id="red" cx=".38" cy=".28" r=".8">
+      <stop stop-color="#ff8260"/><stop offset=".42" stop-color="#d93632"/><stop offset=".8" stop-color="#8a1326"/><stop offset="1" stop-color="#4b0c19"/>
+    </radialGradient>
+    <radialGradient id="petal" cx=".35" cy=".22" r=".9">
+      <stop stop-color="#fff8ba"/><stop offset=".5" stop-color="#ffd45a"/><stop offset="1" stop-color="#d6891d"/>
+    </radialGradient>
+    <linearGradient id="wood"><stop stop-color="#6f3020"/><stop offset=".5" stop-color="#ba6a30"/><stop offset="1" stop-color="#6e291c"/></linearGradient>
+    <g id="flower">
+      <g fill="url(#petal)" stroke="#e4a52f" stroke-width=".7">
+        <ellipse cy="-12" rx="8" ry="13"/><ellipse cy="-12" rx="8" ry="13" transform="rotate(72)"/>
+        <ellipse cy="-12" rx="8" ry="13" transform="rotate(144)"/><ellipse cy="-12" rx="8" ry="13" transform="rotate(216)"/>
+        <ellipse cy="-12" rx="8" ry="13" transform="rotate(288)"/>
+      </g>
+      <circle r="5.5" fill="#b97519"/><g fill="#fff0a2"><circle cx="-2" cy="-2" r="1.4"/><circle cx="2" cy="-1" r="1.5"/><circle cy="2" r="1.3"/></g>
+    </g>
+    <g id="lantern">
+      <path d="M0-80v38" stroke="url(#gold)" stroke-width="2"/>
+      <rect x="-15" y="-44" width="30" height="8" rx="3" fill="url(#gold)"/>
+      <path d="M-13-36C-53-28-55 12-18 31Q0 39 18 31C55 12 53-28 13-36Z" fill="url(#red)" stroke="#ef9b49" stroke-width="1.5"/>
+      <g stroke="#ffae62" opacity=".5" stroke-width="1.4">
+        <path d="M-8-35C-31-20-31 15-8 33M8-35C31-20 31 15 8 33M0-36v70"/>
+      </g>
+      <path d="M-38-17Q0-7 38-17M-35 15Q0 25 35 15" stroke="#f4a257" opacity=".5"/>
+      <rect x="-15" y="31" width="30" height="8" rx="3" fill="url(#gold)"/>
+      <path d="M0 39v12" stroke="#e7a947" stroke-width="2"/><circle cy="53" r="4" fill="url(#gold)"/>
+      <path d="M-5 57l-3 24m6-24-1 26m4-26 1 26m3-26 3 24" stroke="#e6a946" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <g id="coin">
+      <circle r="19" fill="url(#gold)" stroke="#ffe5a0" stroke-width="1.5"/>
+      <circle r="14.5" stroke="#995917" stroke-width="1.5"/>
+      <rect x="-5" y="-5" width="10" height="10" rx="1" fill="#7b431d" stroke="#ffde82"/>
+    </g>
+  </defs>
+  <g opacity=".24" fill="#ffcb69"><circle cx="115" cy="86" r="2"/><circle cx="186" cy="44" r="2.5"/><circle cx="390" cy="193" r="3"/><circle cx="461" cy="251" r="2"/></g>
+  <use href="#lantern" transform="translate(445 78) scale(1.02)"/>
+  <use href="#lantern" transform="translate(369 52) scale(.62)"/>
+  <g stroke="url(#wood)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M533 354Q454 315 395 271T281 181Q235 151 197 111" stroke-width="10"/>
+    <path d="M408 280q-6-55-37-87M362 249q-46-7-80-36M315 209q4-38-18-70M270 175q-35 2-70-23M470 316q-2-45-28-70" stroke-width="4.5"/>
+    <path d="M373 196l-16-28m-61-28-12-20m-81 35-23-16m262 107-8-22" stroke-width="2.5"/>
+  </g>
+  <g>
+    <use href="#flower" transform="translate(196 109) rotate(-18) scale(.9)"/>
+    <use href="#flower" transform="translate(225 137) rotate(20) scale(.65)"/>
+    <use href="#flower" transform="translate(181 140) rotate(8) scale(.6)"/>
+    <use href="#flower" transform="translate(284 119) rotate(-12) scale(.7)"/>
+    <use href="#flower" transform="translate(299 148) rotate(30) scale(.95)"/>
+    <use href="#flower" transform="translate(282 211) rotate(14) scale(.8)"/>
+    <use href="#flower" transform="translate(317 223) rotate(-12) scale(.56)"/>
+    <use href="#flower" transform="translate(357 168) rotate(5) scale(.82)"/>
+    <use href="#flower" transform="translate(374 193) rotate(30) scale(1.05)"/>
+    <use href="#flower" transform="translate(399 244) rotate(-10) scale(.66)"/>
+    <use href="#flower" transform="translate(434 224) rotate(18) scale(.75)"/>
+    <use href="#flower" transform="translate(444 253) rotate(4) scale(.9)"/>
+  </g>
+  <g fill="#d84732" stroke="#ffba65" stroke-width="1"><ellipse cx="247" cy="151" rx="4" ry="7" transform="rotate(-40 247 151)"/><ellipse cx="345" cy="190" rx="4" ry="7" transform="rotate(-30 345 190)"/></g>
+  <g transform="translate(314 307) rotate(-13)">
+    <rect x="-27" y="-37" width="54" height="74" rx="5" fill="url(#red)" stroke="#eab85c" stroke-width="2"/>
+    <path d="M-26-23L0-5l26-18M-21 30l16-19m26 19L5 11" stroke="#e8a64a" stroke-width="1.5"/>
+    <circle r="11" fill="url(#gold)"/><path d="M-5 0h10M0-5v10" stroke="#a16125" stroke-width="1.5"/>
+  </g>
+  <use href="#coin" transform="translate(369 333) rotate(-15) scale(.85)"/>
+  <use href="#coin" transform="translate(394 323) rotate(12) scale(.65)"/>
+</svg>

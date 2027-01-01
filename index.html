@@ -8,6 +8,9 @@
   <title>Erika Roblox · VIP Server &amp; Donate</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="account.css">
+  <link rel="stylesheet" href="tet-theme.css">
+  <script src="tet-config.js" defer></script>
+  <script src="tet-theme.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="config.js" defer></script>
   <script src="supabase-client.js" defer></script>
@@ -22,10 +25,26 @@
       <nav aria-label="Điều hướng chính">
         <a href="#servers">Server</a><a href="#guide">Hướng dẫn</a><a href="#donate">Donate</a>
       </nav>
-      <div class="header-actions"><button id="themeBtn" class="icon-btn" aria-label="Đổi giao diện">◐</button><button id="accountBtn" class="btn primary" type="button">Tài khoản</button><a class="btn" href="#donate">♡ Donate</a></div>
+      <div class="header-actions"><button id="themeBtn" class="icon-btn" aria-label="Đổi giao diện">◐</button><button id="accountBtn" class="btn primary" type="button">Tài khoản</button><a class="btn" href="#donate">♡ Donate</a>
+        <details id="tetSettings" class="tet-settings" hidden>
+          <summary aria-label="Cài đặt giao diện Tết">✿ <span>Tết</span></summary>
+          <div class="tet-settings-panel">
+            <button type="button" id="tetToggle" aria-pressed="false">Chế độ Tết: OFF</button>
+            <label><input id="tetFlowers" type="checkbox" checked> Hoa mai rơi</label>
+            <label><input id="tetFireworks" type="checkbox" checked> Pháo hoa</label>
+          </div>
+        </details>
+      </div>
     </div>
   </header>
   <main class="wrap" id="home">
+    <aside class="tet-banner" aria-label="Lời chúc năm mới" hidden>
+      <div class="tet-seal" aria-hidden="true">Tết</div>
+      <div class="tet-banner-copy"><div class="tet-kicker">ERIKA ROBLOX</div>
+        <strong>CHÚC MỪNG NĂM MỚI</strong><span>An Khang Thịnh Vượng – Vạn Sự Như Ý</span>
+      </div>
+      <div class="tet-banner-mark" aria-hidden="true">✿</div>
+    </aside>
     <section class="hero">
       <div class="hero-copy">
         <div class="eyebrow"><span class="dot"></span> ERIKA ROBLOX</div>

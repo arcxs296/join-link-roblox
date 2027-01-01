@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0d18">
+  <link rel="icon" type="image/png" href="erika-logo.png">
+  <title>Erika Roblox · VIP Server &amp; Donate</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="account.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="config.js" defer></script>
+  <script src="supabase-client.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="account-ui.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#servers">Đến danh sách server</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home"><img class="logo" src="erika-logo.png" alt=""><span>Erika Roblox</span></a>
+      <nav aria-label="Điều hướng chính">
+        <a href="#servers">Server</a><a href="#guide">Hướng dẫn</a><a href="#donate">Donate</a>
+      </nav>
+      <div class="header-actions"><button id="themeBtn" class="icon-btn" aria-label="Đổi giao diện">◐</button><button id="accountBtn" class="btn primary" type="button">Tài khoản</button><a class="btn" href="#donate">♡ Donate</a></div>
+    </div>
+  </header>
+  <main class="wrap" id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> ERIKA ROBLOX</div>
+        <h1>ROBLOX <span>VIP SERVERS</span></h1>
+        <p>Quản lý và tham gia các server VIP của bạn trong một không gian dành cho cộng đồng Roblox.</p>
+        <div class="hero-actions"><a class="btn primary" href="#servers">Khám phá server <span aria-hidden="true">↗</span></a><a class="btn" href="#guide">Xem hướng dẫn</a></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="cube"><i></i><b></b><em></em></div>
+        <span class="spark s1">✦</span><span class="spark s2">✧</span>
+      </div>
+      <div class="hero-stat"><strong id="heroCount">0</strong><span>Server đã lưu</span></div>
+    </section>
+
+    <section id="servers" class="section">
+      <div class="section-head"><div><div class="eyebrow">THƯ VIỆN CÁ NHÂN</div><h2>Bộ sưu tập Server VIP <span id="count" class="count">0</span></h2></div><button id="addBtn" class="btn primary">＋ Thêm server</button></div>
+      <div class="toolbar glass">
+        <label class="search"> <span>Tìm kiếm</span><input id="search" type="search" placeholder="Nhập tên server…"></label>
+        <label>Loại liên kết<select id="filter"><option value="all">Tất cả</option><option value="place">Place ID</option><option value="share">Share link</option><option value="other">Khác</option></select></label>
+        <label>Danh mục<select id="categoryFilter"><option value="">Tất cả</option></select></label>
+        <label>Sắp xếp<select id="sort"><option value="recent">Mặc định</option><option value="az">Tên A–Z</option><option value="za">Tên Z–A</option></select></label>
+        <label class="check"><input type="checkbox" id="favorites"> Yêu thích</label>
+      </div>
+      <div id="serverList" class="server-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="donate" class="section donate glass">
+      <div><div class="eyebrow">ỦNG HỘ</div><h2>Donate</h2>
+      <p>Quét mã VietQR bằng ứng dụng ngân hàng để ủng hộ. Kiểm tra tên người nhận trong ứng dụng trước khi xác nhận.</p>
+      <p id="bankInfo"></p>
+      <div class="donate-actions"><button class="btn" id="zoomQr" disabled>Phóng to QR</button><button class="btn" id="copyAccount">Sao chép STK</button></div></div>
+      <div class="qr-frame" id="qrFrame"><div class="qr-placeholder"><span aria-hidden="true">▦</span><strong>VietQR</strong><small>Đang tải QR</small></div></div>
+    </section>
+
+    <section id="guide" class="section">
+      <div class="eyebrow">TRỢ GIÚP</div><h2>Hướng dẫn &amp; FAQ</h2>
+      <div class="guide-grid">
+        <div class="glass guide"><h3>Tham gia server</h3>
+          <details><summary>Trên PC</summary><p>Cài Roblox, đăng nhập tài khoản có quyền vào server, lưu link rồi chọn Vào. Nếu trình duyệt hỏi mở Roblox, hãy xác nhận.</p></details>
+          <details><summary>Trên Android</summary><p>Cài và đăng nhập ứng dụng Roblox. Chọn Vào và cho phép mở ứng dụng khi được hỏi.</p></details>
+          <details><summary>Trên iOS</summary><p>Cài Roblox từ App Store và đăng nhập. Chọn Vào, sau đó xác nhận mở ứng dụng nếu được hỏi.</p></details>
+          <details><summary>Roblox không mở được?</summary><p>Kiểm tra ứng dụng đã cài và cập nhật, thử mở lại bằng trình duyệt khác hoặc mở link gốc trong Roblox.</p></details>
+        </div>
+        <div class="glass guide"><h3>Câu hỏi thường gặp</h3>
+          <details><summary>Vì sao link không hợp lệ?</summary><p>Hãy dùng link game có privateServerLinkCode hoặc link share có code, hoặc URI roblox://. Server có thể yêu cầu quyền tham gia riêng.</p></details>
+          <details><summary>Thêm server thế nào?</summary><p>Chọn Thêm server, nhập tên và link Roblox rồi chọn Lưu.</p></details>
+          <details><summary>Sao chép link thế nào?</summary><p>Chọn Sao chép trên thẻ server. Trình duyệt có thể yêu cầu quyền truy cập clipboard.</p></details>
+          <details><summary>Ủng hộ thế nào?</summary><p>Quét QR trong mục Donate khi ảnh đã được cấu hình. Nếu chưa có QR, vui lòng chờ quản trị viên cập nhật.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <strong>Erika Roblox · @adn2906</strong>
+    <div class="footer-links">
+      <a class="btn" href="https://beacons.ai/diepbui1234" target="_blank" rel="noopener noreferrer">Trang Erika Roblox ↗</a>
+      <a class="btn" href="https://discord.gg/bjnzrKdSCE" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+    </div>
+    <details><summary>Điều khoản &amp; quyền riêng tư</summary><p>Khi chưa đăng nhập, danh sách server được lưu trên trình duyệt này. Khi đăng nhập, danh sách riêng được đồng bộ qua Supabase. Trang này độc lập và không liên kết chính thức với Roblox. Roblox và các nhãn hiệu liên quan thuộc chủ sở hữu tương ứng. Giao diện sử dụng CSS và hình vẽ hình học tự tạo.</p></details>
+  </footer>
+  <dialog id="formDialog"><form id="serverForm">
+    <div class="dialog-head"><h2 id="formTitle">Thêm server</h2><button type="button" class="icon-btn" id="closeForm" aria-label="Đóng">×</button></div>
+    <label>Tên server<input id="nameInput" required placeholder="Ví dụ: Blox Fruits"></label>
+    <label>Link Roblox<input id="urlInput" required placeholder="https://www.roblox.com/…"></label>
+    <label>Danh mục<input id="categoryInput" maxlength="80" placeholder="Ví dụ: Blox Fruits"></label>
+    <label>Ghi chú<textarea id="noteInput" maxlength="1000" rows="3" placeholder="Ghi chú cá nhân…"></textarea></label>
+    <p id="msg" role="alert"></p><div class="dialog-actions"><button type="button" id="cancelForm" class="btn">Hủy</button><button class="btn primary" type="submit">Lưu server</button></div>
+  </form></dialog>
+  <dialog id="qrDialog"><div class="dialog-head"><h2>QR Donate</h2><button class="icon-btn" id="closeQr" aria-label="Đóng">×</button></div><img id="largeQr" alt="Mã QR Donate"></dialog>
+  <dialog id="accountDialog" class="account-dialog" aria-labelledby="accountTitle">
+    <div class="account-top">
+      <div class="account-brand"><img src="erika-logo.png" alt=""><span>Erika Roblox<small>@adn2906</small></span></div>
+      <button id="closeAccount" type="button" class="icon-btn" aria-label="Đóng tài khoản">×</button>
+    </div>
+    <div class="account-tabs" aria-label="Chọn màn hình tài khoản">
+      <button type="button" data-account-view="login">Đăng nhập</button>
+      <button type="button" data-account-view="register">Đăng ký</button>
+      <button type="button" data-account-view="profile">Hồ sơ</button>
+    </div>
+    <div class="account-content">
+      <div class="eyebrow" id="accountEyebrow">ACCOUNT</div>
+      <h2 id="accountTitle">Đăng nhập</h2>
+      <p id="accountDescription" class="account-description">Truy cập bộ sưu tập server cá nhân.</p>
+      <section data-account-panel="login">
+        <label>Email<input id="loginEmail" type="email" autocomplete="email" required placeholder="ban@example.com"></label>
+        <label>Mật khẩu<span class="password-field"><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Nhập mật khẩu"><button type="button" data-reveal>Hiện</button></span></label>
+        <button type="button" class="account-link" data-account-view="reset">Quên mật khẩu?</button>
+        <button id="loginSubmit" type="button" class="btn primary account-submit">LOGIN</button>
+        <p class="account-switch">Chưa có tài khoản? <button type="button" class="account-link" data-account-view="register">Đăng ký</button></p>
+      </section>
+      <section data-account-panel="register" hidden>
+        <label>Username<input id="registerUsername" autocomplete="username" minlength="2" maxlength="32" required placeholder="Tên người dùng"></label>
+        <label>Email<input id="registerEmail" type="email" autocomplete="email" required placeholder="ban@example.com"></label>
+        <label>Mật khẩu<span class="password-field"><input id="registerPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Tối thiểu 8 ký tự"><button type="button" data-reveal>Hiện</button></span></label>
+        <label>Xác nhận mật khẩu<span class="password-field"><input id="registerConfirmPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Nhập lại mật khẩu"><button type="button" data-reveal>Hiện</button></span></label>
+        <button id="registerSubmit" type="button" class="btn primary account-submit">CREATE ACCOUNT</button>
+        <p class="account-switch">Đã có tài khoản? <button type="button" class="account-link" data-account-view="login">Đăng nhập</button></p>
+      </section>
+      <section data-account-panel="reset" hidden>
+        <label>Email<input id="resetEmail" type="email" autocomplete="email" required placeholder="ban@example.com"></label>
+        <button id="resetSubmit" type="button" class="btn primary account-submit">Gửi email đặt lại</button>
+        <p class="account-switch"><button type="button" class="account-link" data-account-view="login">Quay lại đăng nhập</button></p>
+      </section>
+      <section data-account-panel="updatePassword" hidden>
+        <label>Mật khẩu mới<span class="password-field"><input id="recoveryPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Tối thiểu 8 ký tự"><button type="button" data-reveal>Hiện</button></span></label>
+        <button id="updatePasswordSubmit" type="button" class="btn primary account-submit">Cập nhật mật khẩu</button>
+      </section>
+      <section data-account-panel="profile" hidden>
+        <div id="profileDetails" class="profile-placeholder"><span aria-hidden="true">◎</span><div><strong>Chưa đăng nhập</strong><p>Đăng nhập để xem hồ sơ của bạn.</p></div></div>
+        <button id="logoutBtn" type="button" class="btn account-submit" hidden>Đăng xuất</button>
+      </section>
+      <p id="accountNotice" class="account-notice" role="status" aria-live="polite">Đang khởi tạo kết nối tài khoản…</p>
+    </div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
